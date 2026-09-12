@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bahaa Mohammed | Smart Mirror OS — Full-Stack Product Engineer Dubai</title>
+  <meta name="description" content="Futuristic Smart Mirror OS Portfolio for Bahaa Mohammed. UAE-based full-stack product engineer building CarzUAE, Designers Puzzle, and 26+ production client platforms.">
+  
+  <link rel="icon" href="assets/bahaa_logo_transparent.png" type="image/png">
+  
+  <!-- Modern Clean Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="hero4.css">
+</head>
+<body class="lang-en theme-smart-mirror">
+
+  <!-- Main Viewport Canvas (Centered in room, strict zero scrolling) -->
+  <main class="viewport-wrapper" id="viewportWrapper">
+    
+    <!-- Interior Room Ambient Atmosphere -->
+    <div class="interior-room-scene" aria-hidden="true">
+      <!-- Ambient corner foliage / plants matching reference -->
+      <div class="room-plant plant-left">
+        <svg viewBox="0 0 160 260" width="130" height="210" fill="none">
+          <path d="M-20 260 C 20 200, 30 140, 8 60 C 50 100, 70 170, 30 260" fill="#2d4233" opacity="0.85"/>
+          <path d="M-10 260 C 40 180, 80 110, 45 20 C 95 80, 110 160, 60 260" fill="#3b5943" opacity="0.95"/>
+          <path d="M10 260 C 70 210, 120 160, 105 80 C 135 140, 140 210, 95 260" fill="#4e6e58" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="room-plant plant-right">
+        <svg viewBox="0 0 160 260" width="130" height="210" fill="none">
+          <path d="M180 260 C 140 200, 130 140, 152 60 C 110 100, 90 170, 130 260" fill="#2d4233" opacity="0.85"/>
+          <path d="M170 260 C 120 180, 80 110, 115 20 C 65 80, 50 160, 100 260" fill="#3b5943" opacity="0.95"/>
+          <path d="M150 260 C 90 210, 40 160, 55 80 C 25 140, 20 210, 65 260" fill="#4e6e58" opacity="0.8"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- The Floating Smart Mirror Display Unit -->
+    <div class="mirror-unit-container" id="mirrorUnitContainer">
+
+      <!-- The Sleek Rounded Smart Mirror Display Frame -->
+      <div class="smart-mirror-screen" id="smartMirrorScreen">
+        
+        <!-- Subtle Mirror Surface Reflections & Glass Sheen -->
+        <div class="mirror-glass-sheen" aria-hidden="true">
+          <div class="glass-reflection-streak"></div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- Center Stage: The Dark Aperture Circle & 3D Layered Orbiting Items -->
+        <!-- ============================================================== -->
+        <div class="mirror-center-stage" id="mirrorCenterStage">
+
+          <!-- Layer 0: The Central Matte Black Portal Circle -->
+          <div class="center-black-portal" id="centerPortal">
+            <div class="portal-inner-depth"></div>
+          </div>
+
+          <!-- Layer 1 (BEHIND BAhaa): Orbit items container for back hemisphere -->
+          <div class="orbit-layer orbit-layer-back" id="orbitLayerBack" aria-hidden="true"></div>
+
+          <!-- Layer 2 (FRONT LAYER - 3D AVATAR IN CENTER): Bahaa Mohammed 3D Cutout -->
+          <div class="bahaa-subject-layer" id="bahaaSubjectLayer">
+            <img src="assets/avatar_clean.png" 
+                 alt="Bahaa Mohammed 3D Character Reflection" 
+                 class="bahaa-mirror-cutout" 
+                 id="bahaaMirrorImg"
+                 draggable="false">
+          </div>
+
+          <!-- Layer 3 (IN FRONT OF BAhaa): Orbit items container for front hemisphere -->
+          <div class="orbit-layer orbit-layer-front" id="orbitLayerFront"></div>
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- Mirror HUD Top Status Bar                                      -->
+        <!-- ============================================================== -->
+        <header class="mirror-header">
+          <!-- Top Left: Greeting & Current Date -->
+          <div class="hud-top-left">
+            <span class="hud-greeting" id="hudGreeting" data-en="Good morning" data-ar="صباح الخير">Good morning</span>
+            <span class="hud-date-sep">&bull;</span>
+            <span class="hud-date" id="hudDate">11 dec</span>
+          </div>
+
+          <!-- Top Right: System Telemetry & Weather -->
+          <div class="hud-top-right">
+            <!-- Language Switcher -->
+            <button class="hud-lang-btn" id="btnLangToggle" title="Toggle English / Arabic" aria-label="Toggle language">
+              <span id="langTag">AR</span>
+              <span id="langLabel">العربية</span>
+            </button>
+            <div class="hud-telemetry-group">
+              <span class="hud-wifi-icon" title="Connected to Dubai Optical Fiber">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.3c3.6 0 6.87 1.41 9.3 3.7l-9.3 9.3-9.3-9.3c2.43-2.29 5.7-3.7 9.3-3.7z"/></svg>
+              </span>
+              <span class="hud-time" id="hudClock">11:10</span>
+              <span class="hud-weather" id="hudWeather">
+                <span class="weather-temp">24&deg;</span>
+                <span class="weather-city">Dubai</span>
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <!-- ============================================================== -->
+        <!-- Mirror HUD Side Panels: Left & Right Editorial HUD Info        -->
+        <!-- ============================================================== -->
+        <div class="mirror-hud-body">
+
+          <!-- Left Side: Editorial Welcome Dossier & Metrics (Swapped from Right) -->
+          <div class="hud-col hud-col-left">
+            <div class="greeting-editorial-box">
+              <h1 class="mirror-user-title">
+                <span data-en="Hello," data-ar="أهلاً،">Hello,</span>
+                <span class="name-highlight">Bahaa</span>
+              </h1>
+              <div class="last-sync-time">
+                <span class="sync-clock-icon">&#9679;</span>
+                <span id="lastSyncText" data-en="Active in Dubai &middot; Full-Stack Product Engineer" data-ar="نشط في دبي &middot; مهندس منتجات متكامل">Active in Dubai &middot; Full-Stack Product Engineer</span>
+              </div>
+            </div>
+
+            <!-- Major Platform Metrics Widget Rows -->
+            <div class="mirror-metrics-cluster">
+              
+              <!-- Metric 1: CarzUAE -->
+              <div class="mirror-metric-row interactive-hud-row" data-modal="platforms" role="button" tabindex="0">
+                <div class="m-metric-icon bg-blue">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2.1 11.2 2 11.6 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                </div>
+                <div class="m-metric-info">
+                  <div class="m-metric-val">12,400+</div>
+                  <div class="m-metric-lbl" data-en="CarzUAE Active Users" data-ar="مستخدمو كارز الإمارات">CarzUAE Active Users</div>
+                </div>
+                <span class="m-metric-badge tag-green" data-en="Live" data-ar="حي">Live</span>
+              </div>
+
+              <!-- Metric 2: Designers Puzzle Escrow -->
+              <div class="mirror-metric-row interactive-hud-row" data-modal="platforms" role="button" tabindex="0">
+                <div class="m-metric-icon bg-purple">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </div>
+                <div class="m-metric-info">
+                  <div class="m-metric-val">AED 1.8M<span class="sub">/mo</span></div>
+                  <div class="m-metric-lbl" data-en="Designers Puzzle Escrow" data-ar="حجم مدفوعات ديزاينرز بازل">Designers Puzzle Escrow</div>
+                </div>
+                <span class="m-metric-badge tag-purple" data-en="Escrow" data-ar="آمن">Escrow</span>
+              </div>
+
+              <!-- Metric 3: Client Production Websites -->
+              <div class="mirror-metric-row interactive-hud-row" data-modal="client-work" role="button" tabindex="0">
+                <div class="m-metric-icon bg-emerald">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </div>
+                <div class="m-metric-info">
+                  <div class="m-metric-val">26+</div>
+                  <div class="m-metric-lbl" data-en="Delivered Client Sites" data-ar="مواقع ومنصات العملاء">Delivered Client Sites</div>
+                </div>
+                <span class="m-metric-badge tag-blue" data-en="Delivered" data-ar="منجز">Delivered</span>
+              </div>
+
+            </div>
+
+            <!-- Quick Action CTA Buttons -->
+            <div class="mirror-cta-row">
+              <button class="btn-mirror-primary" data-modal="contact" id="btnContactBahaa">
+                <span data-en="Hire Bahaa in Dubai" data-ar="وظف بهاء في دبي">Hire Bahaa in Dubai</span> &rarr;
+              </button>
+              <button class="btn-mirror-ghost" data-modal="about">
+                <span data-en="View Dossier" data-ar="الملف الشخصي">View Dossier</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Side: Orbit Controls & System Status (Swapped from Left) -->
+          <div class="hud-col hud-col-right">
+            <div class="hud-glass-card hud-sys-card">
+              <div class="card-status-badge">
+                <span class="live-pip-pulse"></span>
+                <span class="badge-text" data-en="SYSTEMS OPERATIONAL" data-ar="الأنظمة تعمل بكفاءة">SYSTEMS OPERATIONAL</span>
+              </div>
+              <div class="sys-title" data-en="Orbiting Modules" data-ar="الوحدات المدارية">Orbiting Modules</div>
+              <div class="sys-sub" data-en="Interactive HUD telemetry rotating in 3D around Bahaa. Click any module to inspect data." data-ar="بيانات حية تدور في فضاء ثلاثي الأبعاد حول بهاء. انقر على أي وحدة لاستكشافها.">
+                Interactive HUD telemetry rotating in 3D around Bahaa. Click any module to inspect data.
+              </div>
+
+              <!-- Interactive Orbit Speed & Direction Controls -->
+              <div class="orbit-controls-row">
+                <button class="orbit-ctrl-btn" id="btnOrbitPause" title="Pause or Resume Orbit">
+                  <span id="pauseIcon" class="btn-ctrl-icon">
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                  </span>
+                  <span id="pauseLabel" data-en="Pause" data-ar="إيقاف">Pause</span>
+                </button>
+                <button class="orbit-ctrl-btn" id="btnOrbitReverse" title="Reverse Orbit Direction">
+                  <span class="btn-ctrl-icon">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4l4 4m10 4v12m0 0l4-4m-4 4l-4-4"/></svg>
+                  </span>
+                  <span data-en="Reverse" data-ar="عكس">Reverse</span>
+                </button>
+                <button class="orbit-ctrl-btn" id="btnOrbitSpeed" title="Cycle Orbit Speed">
+                  <span id="speedVal">1x</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Selected Module Detail Card -->
+            <div class="hud-active-module-preview" id="activeModuleCard">
+              <div class="module-chip-row">
+                <div class="module-icon-box" id="previewIconBox">
+                  <span id="previewIcon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </span>
+                </div>
+                <div class="module-title-group">
+                  <span class="module-eyebrow" id="previewEyebrow">ACTIVE TELEMETRY</span>
+                  <h4 class="module-name" id="previewName">Performance</h4>
+                </div>
+              </div>
+              <p class="module-detail-text" id="previewText">
+                5x–10x velocity acceleration using autonomous agentic pipelines and automated test harnesses.
+              </p>
+              <button class="btn-module-action" id="previewBtnAction" data-modal="platforms">
+                <span data-en="View Architecture" data-ar="عرض البنية البرمجية">View Architecture</span> &rarr;
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Mirror HUD Bottom Ambient Bar -->
+        <footer class="mirror-footer-bar">
+          <div class="footer-status-pill">
+            <span class="pulse-emerald"></span>
+            <span data-en="Available for Q3/Q4 Enterprise & Freelance Projects" data-ar="متاح للمشاريع والتعاقد في الربع الثالث والرابع">Available for Q3/Q4 Enterprise & Freelance Projects</span>
+          </div>
+          <div class="footer-actions">
+            <button class="footer-nav-link" data-modal="platforms" data-en="Platforms" data-ar="المنصات">Platforms</button>
+            <button class="footer-nav-link" data-modal="client-work" data-en="Works" data-ar="الأعمال">Works</button>
+            <button class="footer-nav-link" data-modal="ai" data-en="AI Velocity" data-ar="سرعة الذكاء">AI Velocity</button>
+            <button class="footer-nav-link" data-modal="contact" data-en="Contact" data-ar="اتصل">Contact</button>
+          </div>
+        </footer>
+
+      </div>
+
+      <!-- Vanity Countertop with Molded Basin & Faucet Below Mirror (Matching Reference Scene) -->
+      <div class="vanity-countertop-assembly" aria-hidden="true">
+        <!-- Wall-Mounted Matte Black Faucet -->
+        <div class="wall-faucet-unit">
+          <div class="faucet-handle"></div>
+          <div class="faucet-spout"></div>
+        </div>
+        <!-- Minimalist Molded White Floating Vanity Basin Shelf -->
+        <div class="vanity-shelf">
+          <div class="seamless-basin-curve"></div>
+          <div class="shelf-undercut-shadow"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- Integrated Smart Mirror OS Modals System                       -->
+  <!-- ============================================================== -->
+
+  <!-- 1. Platforms Modal -->
+  <dialog class="mirror-modal" id="modal-platforms">
+    <div class="modal-surface">
+      <header class="m-modal-header">
+        <div>
+          <span class="m-modal-tag">CORE PLATFORMS</span>
+          <h2 class="m-modal-title" data-en="High-Scale Marketplaces & Escrow" data-ar="الأسواق الرقمية وأنظمة الدفع">High-Scale Marketplaces & Escrow</h2>
+        </div>
+        <button class="m-modal-close" data-close-modal>&times;</button>
+      </header>
+      <div class="m-modal-content">
+        <div class="m-platform-card">
+          <div class="m-card-badge">LIVE MARKETPLACE &bull; 12,400+ USERS</div>
+          <h3>CarzUAE</h3>
+          <p data-en="Automotive marketplace connecting buyers and verified dealerships across the UAE. Engineered sub-second full-text vehicle search, multi-tiered dealer subscriptions, and automated WhatsApp lead routing." data-ar="سوق سيارات متكامل يربط المشترين بالوكلاء المعتمدين في الإمارات مع محرك بحث فوري وتوجيه آلي لمحادثات واتساب.">
+            Automotive marketplace connecting buyers and verified dealerships across the UAE. Engineered sub-second full-text vehicle search, multi-tiered dealer subscriptions, and automated WhatsApp lead routing.
+          </p>
+          <div class="m-tags">
+            <span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Tailwind</span><span>Redis</span>
+          </div>
+        </div>
+        <div class="m-platform-card">
+          <div class="m-card-badge">ESCROW COMMERCE &bull; AED 1.8M/MO</div>
+          <h3>Designers Puzzle</h3>
+          <p data-en="Bespoke luxury interior fitout & furniture commerce platform. Features milestone-based escrow contracts, dual client/contractor dashboards, and automated invoicing." data-ar="منصة تجارة إلكترونية للأثاث الفاخر والتصميم الداخلي مع عقود دفع آمن مشروط وإدارة للمقاولين.">
+            Bespoke luxury interior fitout & furniture commerce platform. Features milestone-based escrow contracts, dual client/contractor dashboards, and automated invoicing.
+          </p>
+          <div class="m-tags">
+            <span>React</span><span>Node.js</span><span>Stripe Escrow</span><span>AWS S3</span><span>Docker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. Client Work Modal -->
+  <dialog class="mirror-modal" id="modal-client-work">
+    <div class="modal-surface">
+      <header class="m-modal-header">
+        <div>
+          <span class="m-modal-tag">DELIVERED SYSTEMS</span>
+          <h2 class="m-modal-title" data-en="26+ Client Web Solutions" data-ar="أكثر من 26 مشروعاً للعملاء">26+ Client Web Solutions</h2>
+        </div>
+        <button class="m-modal-close" data-close-modal>&times;</button>
+      </header>
+      <div class="m-modal-content">
+        <p class="m-modal-intro" data-en="Engineered high-converting corporate portals, luxury real estate showcase platforms, hospitality reservation engines, and custom SaaS tools across Dubai, Abu Dhabi, and the GCC." data-ar="تطوير مواقع عالية التحويل للشركات، وبوابات العقارات الفاخرة، وأنظمة حجز الضيافة، وتطبيقات سحابية في الإمارات والخليج.">
+          Engineered high-converting corporate portals, luxury real estate showcase platforms, hospitality reservation engines, and custom SaaS tools across Dubai, Abu Dhabi, and the GCC.
+        </p>
+        <div class="m-works-grid">
+          <div class="m-work-item">
+            <h4>Prime Real Estate Portal</h4>
+            <p>Interactive property search with 360 virtual tours and direct broker CRM lead sync.</p>
+            <span class="tech-sub">Vue.js &middot; Mapbox &middot; Firebase</span>
+          </div>
+          <div class="m-work-item">
+            <h4>Luxury Hospitality Concierge</h4>
+            <p>Multi-currency VIP booking calendar with automated WhatsApp confirmation.</p>
+            <span class="tech-sub">Next.js &middot; Stripe &middot; Tailwind</span>
+          </div>
+          <div class="m-work-item">
+            <h4>Corporate Fleet Telemetry</h4>
+            <p>Real-time vehicle GPS tracking, maintenance alerts, and driver dispatch.</p>
+            <span class="tech-sub">React &middot; Node.js &middot; WebSockets</span>
+          </div>
+          <div class="m-work-item">
+            <h4>Boutique Retail Brand</h4>
+            <p>Headless high-performance e-commerce with sub-second page loads.</p>
+            <span class="tech-sub">Shopify Liquid &middot; TypeScript</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. AI Velocity Modal -->
+  <dialog class="mirror-modal" id="modal-ai">
+    <div class="modal-surface">
+      <header class="m-modal-header">
+        <div>
+          <span class="m-modal-tag">AI VELOCITY</span>
+          <h2 class="m-modal-title" data-en="Autonomous Full-Stack Engineering" data-ar="التطوير الفائق المدعوم بالذكاء">Autonomous Full-Stack Engineering</h2>
+        </div>
+        <button class="m-modal-close" data-close-modal>&times;</button>
+      </header>
+      <div class="m-modal-content">
+        <div class="ai-highlight-box">
+          <span class="ai-rate">5x &ndash; 10x</span>
+          <span class="ai-lbl" data-en="Product Delivery Acceleration" data-ar="تسريع دورة تسليم البرمجيات">Product Delivery Acceleration</span>
+        </div>
+        <p data-en="By integrating agentic workflows, automated test synthesis, and multi-model LLM orchestration into daily engineering, Bahaa delivers enterprise-scale applications in record timelines without sacrificing codebase integrity or aesthetic precision." data-ar="من خلال دمج مسارات العمل الذاتية واختبارات الجودة المؤتمتة، يقدم بهاء برمجيات متكاملة بمستوى عالمي في زمن قياسي مع الحفاظ على دقة الكود ونظافته.">
+          By integrating agentic workflows, automated test synthesis, and multi-model LLM orchestration into daily engineering, Bahaa delivers enterprise-scale applications in record timelines without sacrificing codebase integrity or aesthetic precision.
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. About Dossier Modal -->
+  <dialog class="mirror-modal" id="modal-about">
+    <div class="modal-surface">
+      <header class="m-modal-header">
+        <div>
+          <span class="m-modal-tag">BIOGRAPHICAL DOSSIER</span>
+          <h2 class="m-modal-title" data-en="About Bahaa Mohammed" data-ar="عن بهاء محمد">About Bahaa Mohammed</h2>
+        </div>
+        <button class="m-modal-close" data-close-modal>&times;</button>
+      </header>
+      <div class="m-modal-content">
+        <div class="about-mirror-layout">
+          <img src="assets/bahaa_photo.png" alt="Bahaa Mohammed" class="about-mirror-photo">
+          <div class="about-mirror-bio">
+            <h3 data-en="Architectural Product Engineer based in Dubai, UAE" data-ar="مهندس منتجات برمجية في دبي، الإمارات">Architectural Product Engineer based in Dubai, UAE</h3>
+            <p data-en="Bahaa brings 7+ years of expertise in shipping robust digital products from concept to scale. Specializing in high-concurrency architectures, beautiful user interfaces, and production AI automation." data-ar="يمتلك بهاء أكثر من 7 سنوات من الخبرة في بناء المنصات الرقمية من الفكرة حتى التوسع، متخصصاً في الأنظمة السحابية والواجهات الجذابة وأتمتة الذكاء الاصطناعي.">
+              Bahaa brings 7+ years of expertise in shipping robust digital products from concept to scale. Specializing in high-concurrency architectures, beautiful user interfaces, and production AI automation.
+            </p>
+            <div class="m-tags">
+              <span>TypeScript</span><span>React / Next.js</span><span>Node.js</span><span>Python</span><span>PostgreSQL</span><span>Docker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 5. Contact Modal -->
+  <dialog class="mirror-modal" id="modal-contact">
+    <div class="modal-surface modal-surface-sm">
+      <header class="m-modal-header">
+        <div>
+          <span class="m-modal-tag">DIRECT INQUIRY</span>
+          <h2 class="m-modal-title" data-en="Connect with Bahaa" data-ar="تواصل مع بهاء">Connect with Bahaa</h2>
+        </div>
+        <button class="m-modal-close" data-close-modal>&times;</button>
+      </header>
+      <div class="m-modal-content">
+        <div class="contact-mirror-list">
+          <a href="mailto:ibahaaaldin@gmail.com" class="c-mirror-item">
+            <span class="c-ico">✉</span>
+            <div>
+              <span class="c-lbl">Email</span>
+              <span class="c-val">ibahaaaldin@gmail.com</span>
+            </div>
+          </a>
+          <a href="https://wa.me/971500000000" target="_blank" rel="noopener" class="c-mirror-item">
+            <span class="c-ico">💬</span>
+            <div>
+              <span class="c-lbl">WhatsApp (Dubai)</span>
+              <span class="c-val">+971 (Dubai, UAE)</span>
+            </div>
+          </a>
+          <a href="https://github.com/ibahaaaldin" target="_blank" rel="noopener" class="c-mirror-item">
+            <span class="c-ico">🐙</span>
+            <div>
+              <span class="c-lbl">GitHub</span>
+              <span class="c-val">github.com/ibahaaaldin</span>
+            </div>
+          </a>
+          <a href="https://ibahaaaldin.github.io" target="_blank" rel="noopener" class="c-mirror-item">
+            <span class="c-ico">🌐</span>
+            <div>
+              <span class="c-lbl">Portfolio Site</span>
+              <span class="c-val">ibahaaaldin.github.io</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Interactive JavaScript -->
+  <script src="hero4.js"></script>
+</body>
+</html>
