@@ -11,7 +11,7 @@
 
 👉 **[Launch Live Website](https://IBahaaaldin.github.io/hero-smart-mirror-os/)**
 
-![Hero 4: Smart Mirror OS Preview](preview.png)
+![Hero 4: Smart Mirror OS Preview](https://ibahaaaldin.github.io/hero-smart-mirror-os/preview.png)
 
 ---
 
