@@ -20,7 +20,7 @@
 - **Interactive Architecture**: Pure vanilla HTML5, CSS3, and JavaScript with zero heavy framework bloat.
 - **Responsive Layout**: Fluid scaling across mobile, tablet, desktop, and ultra-wide displays.
 - **High-Performance Motion**: GPU-accelerated compositing and smooth 60fps micro-interactions.
-- **Bilingual Support**: Built-in English & Arabic typography switching (Bricolage Grotesque, Outfit, Tajawal, JetBrains Mono).
+- **Bilingual Support**: Built-in English & Arabic typography switching (Plus Jakarta Sans, JetBrains Mono, Tajawal).
 - **Embedded Showcase Modals**: Interactive drawers for Core Marketplaces (CarzUAE, Designers Puzzle), 26+ Client Web Projects, and Direct Contact Booking.
 
 ---
@@ -29,8 +29,32 @@
 
 - **HTML5 & Modern Web APIs**
 - **Vanilla CSS3** (Custom properties, fluid clamp typography, backdrop blur filters)
-- **Vanilla JavaScript** (ES6+, Web Audio API, pointer parallax physics)
+- **Vanilla JavaScript** (ES6+, 3D orbit animation)
 - **Hosted on GitHub Pages**
+
+---
+
+## 🚀 Quick Start
+
+There is nothing to build or install. Clone it and open `index.html` in a browser:
+
+```bash
+git clone https://github.com/IBahaaaldin/hero-smart-mirror-os.git
+cd hero-smart-mirror-os
+open index.html   # macOS. On Windows use: start index.html
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+index.html    Page markup
+hero4.css     Styles
+hero4.js      Interactions
+assets/       Images
+preview.png   The picture above
+```
 
 ---
 
